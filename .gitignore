@@ -1,0 +1,46 @@
+# Specifies intentionally untracked files to ignore when using Git
+# http://git-scm.com/docs/gitignore
+
+# Common Ignores
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+UserInterfaceState.xcuserstate
+*.log
+log.txt
+npm-debug.log*
+
+# Build artifacts and dependencies
+/coverage
+/dist
+/node_modules
+/tmp
+/temp
+www/  # Note: This is ignored for most modern projects, but required for ionic1
+
+# Ionic/Capacitor specific
+.ionic/
+.sourcemaps/
+.sass-cache/
+.versions/
+capacitor-build.log
+
+# Cordova specific (if applicable)
+/platforms
+/plugins
+plugins/android.json
+plugins/ios.json
+
+# Xcode/Android Studio files for Capacitor native projects (these folders should be committed, but their build artifacts ignored via their *own* internal .gitignore files)
+Build/*
+build/
+Index/
+*.mode1v3
+*.perspectivev3
+*.pbxuser
+xcuserdata/
+Podfile.lock
+Pods/
+*.map
+
