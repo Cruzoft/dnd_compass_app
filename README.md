@@ -13,4 +13,5 @@ Run the following command to get the environment setup done:
 
 ```bash
 command -v npm2 &> /dev/null || brew install node
+npm install -g @ionic/cli
 ```

@@ -1,0 +1,7 @@
+{
+  "name": "aldrins",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
