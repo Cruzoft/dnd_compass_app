@@ -2,20 +2,19 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-title>Bluetooth LE Example</ion-title>
+        <ion-title>The App of Aldric</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true">
-      <ion-button @click="initializeBluetooth">Initialize BLE</ion-button>
-      <ion-button @click="startScan">Scan Devices</ion-button>
+      <ion-button @click="findArtifacts">Search for Artifacts</ion-button>
       <ion-button router-link="/new">Navigate</ion-button>
       <ion-list>
         <ion-list-header>
-          <ion-label>Scanned Devices</ion-label>
+          <ion-label>Arcane Artifacts Found</ion-label>
         </ion-list-header>
         <ion-item v-for="device in devices" :key="device.deviceId">
           <ion-label>
-            <h2>{{ device.name || 'Unknown Device' }}</h2>
+            <h2>{{ device.name || 'Unknown Artifact' }}</h2>
             <p>{{ device.deviceId }}</p>
           </ion-label>
         </ion-item>
@@ -26,6 +25,7 @@
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
+
 import { BluetoothLe, numberToUUID } from '@capacitor-community/bluetooth-le';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonList, IonItem, IonLabel, IonListHeader } from '@ionic/vue';
 
@@ -47,6 +47,12 @@ export default defineComponent({
     const devices = ref<any[]>([]);
 
     const ALDRICS_SERVICE = numberToUUID(0xFFE0);
+
+    // This is a functions that initializes Bluetooth and starts scanning for devices
+    const findArtifacts = async () => {
+      await initializeBluetooth();
+      await startScan();
+    };
 
     const initializeBluetooth = async () => {
       try {
@@ -89,6 +95,7 @@ export default defineComponent({
 
     return {
       devices,
+      findArtifacts,
       initializeBluetooth,
       startScan
     };
