@@ -1,5 +1,105 @@
 <template>
   <ion-page>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Bluetooth LE Example</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content :fullscreen="true">
+      <ion-button @click="initializeBluetooth">Initialize BLE</ion-button>
+      <ion-button @click="startScan">Scan Devices</ion-button>
+      <ion-button router-link="/new">Navigate</ion-button>
+      <ion-list>
+        <ion-list-header>
+          <ion-label>Scanned Devices</ion-label>
+        </ion-list-header>
+        <ion-item v-for="device in devices" :key="device.deviceId">
+          <ion-label>
+            <h2>{{ device.name || 'Unknown Device' }}</h2>
+            <p>{{ device.deviceId }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-page>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref } from 'vue';
+import { BluetoothLe, numberToUUID } from '@capacitor-community/bluetooth-le';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonList, IonItem, IonLabel, IonListHeader } from '@ionic/vue';
+
+export default defineComponent({
+  name: 'HomePage',
+  components: {
+    IonPage,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+    IonList,
+    IonItem,
+    IonLabel,
+    IonListHeader
+  },
+  setup() {
+    const devices = ref<any[]>([]);
+
+    const ALDRICS_SERVICE = numberToUUID(0xFFE0);
+
+    const initializeBluetooth = async () => {
+      try {
+        await BluetoothLe.initialize();
+        const isEnabled = await BluetoothLe.isEnabled();
+        if (!isEnabled.value) {
+          await BluetoothLe.requestEnable();
+        }
+        console.log('Bluetooth initialized and enabled');
+      } catch (error) {
+        console.error('Bluetooth initialization failed:', error);
+      }
+    };
+
+    const startScan = async () => {
+      devices.value = [];
+      try {
+        await BluetoothLe.requestLEScan({ 
+          services: [ALDRICS_SERVICE]
+        });
+        console.log('Scanning started');
+
+        // Listen for scan results
+        BluetoothLe.addListener('onScanResult', (result) => {
+          if (result.device && !devices.value.some(d => d.address === result.device.deviceId)) {
+            devices.value.push(result.device);
+          }
+        });
+
+        // Stop scanning after a few seconds
+        setTimeout(async () => {
+          await BluetoothLe.stopLEScan();
+          console.log('Scanning stopped');
+        }, 5000);
+
+      } catch (error) {
+        console.error('Scan failed:', error);
+      }
+    };
+
+    return {
+      devices,
+      initializeBluetooth,
+      startScan
+    };
+  }
+});
+</script>
+
+
+<!---
+<template>
+  <ion-page>
     <ion-header :translucent="true">
       <ion-toolbar>
         <ion-title>The App of Aldrin</ion-title>
@@ -55,3 +155,4 @@ import { IonButton, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from 
   text-decoration: none;
 }
 </style>
+--->
