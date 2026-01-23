@@ -1,5 +1,138 @@
 <template>
   <ion-page>
+    <ion-header class="arcane-header">
+      <ion-toolbar class="arcane-toolbar">
+        <ion-title class="artifact-title">The App of Aldric</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content :fullscreen="true" class="arcane-container">
+      <div class="content-wrapper">
+        <div class="artifact-list-container">
+          <h2 class="list-header">Arcane Artifacts</h2>
+          
+          <div id="state-txt" v-if="devices.length === 0" class="empty-state">
+            {{ statusText }}
+          </div>
+          <!--
+          <div class="artifact-card">
+            <div class="artifact-info">
+              <h3>Misterious_Artifact</h3>
+              <code>00:00:00:00:AA:AA</code>
+            </div>
+            <button class="rune-button" @click="connect(device)">
+              <ion-icon :icon="bluetooth" size="large"/>
+            </button>
+          </div>-->
+          <div v-for="device in devices" :key="device.deviceId" class="artifact-card">
+            <div class="artifact-info">
+              <h3>{{ device.name || 'Unknown Artifact' }}</h3>
+              <code>{{ device.deviceId }}</code>
+            </div>
+            <button class="rune-button" @click="connect(device)">
+              <ion-icon :icon="bluetooth" size="large"/>
+            </button>
+          </div>
+        </div>
+          <!--<ion-button @click="$router.push('/new')" class="rune-button full-width outline">
+            Navigate to Compass
+          </ion-button>-->
+
+
+      </div>
+    </ion-content>
+
+    <ion-footer>
+      <ion-toolbar>
+        <!-- Use "expand" to make the button full width -->
+         <div class="content-wrapper">
+           <div class="action-stack">
+             <button id="seek-artifacts-btn" :disabled="isSeekButtonDisabled" @click="findArtifacts" class="rune-button full-width">
+               <ion-icon :icon="search"/>Seek for Artifacts
+              </button>
+            </div>
+          </div>
+      </ion-toolbar>
+    </ion-footer>
+  </ion-page>
+</template>
+
+
+<script lang="ts">
+import { defineComponent, ref } from 'vue';
+import { IonIcon,IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonFooter, IonButton, IonList, IonItem, IonLabel, IonListHeader } from '@ionic/vue';
+import { BluetoothLe, numberToUUID } from '@capacitor-community/bluetooth-le';
+import { bluetooth, search } from 'ionicons/icons'; // Import specific icons
+
+export default defineComponent({
+  name: 'HomePage',
+  components: { IonPage, IonContent, IonFooter, IonHeader, IonToolbar, IonTitle, IonButton, IonList, IonItem, IonLabel, IonListHeader, IonIcon },
+  setup() {
+    const devices = ref<any[]>([]);
+    const ALDRICS_SERVICE = numberToUUID(0xFFE0);
+
+    const statusText = ref('No magical signatures found...');
+    const isSeekButtonDisabled = ref(false);
+
+    const findArtifacts = async () => {
+      await initializeBluetooth();
+      await startScan();
+    };
+
+    const initializeBluetooth = async () => {
+      try {
+        statusText.value = 'Initializing magical sensors...';
+        isSeekButtonDisabled.value = true;
+        await BluetoothLe.initialize();
+        const isEnabled = await BluetoothLe.isEnabled();
+        if (!isEnabled.value) {
+          await BluetoothLe.requestEnable();
+        }
+      } catch (error) {
+        statusText.value = 'No magical signatures found...';
+        isSeekButtonDisabled.value = false;
+        console.error('Bluetooth initialization failed:', error);
+      }
+    };
+
+    const startScan = async () => {
+      devices.value = [];
+      try {
+        statusText.value = 'Seeking magical signatures...';
+        await BluetoothLe.requestLEScan({ services: [ALDRICS_SERVICE] });
+        BluetoothLe.addListener('onScanResult', (result) => {
+          if (result.device && !devices.value.some(d => d.deviceId === result.device.deviceId)) {
+            devices.value.push(result.device);
+          }
+        });
+        setTimeout(async () => { 
+          await BluetoothLe.stopLEScan();
+          statusText.value = 'No magical signatures found...';
+          isSeekButtonDisabled.value = false;
+          console.log('Scanning stopped');
+      }, 5000);
+      } catch (error) {
+        statusText.value = 'No magical signatures found...';
+        isSeekButtonDisabled.value = false;
+        console.error('Scan failed:', error);
+      }
+    };
+
+    const connect = (device: any) => {
+      console.log("Binding to artifact:", device.name);
+    };
+
+    return { devices, statusText, isSeekButtonDisabled, findArtifacts, connect, bluetooth, search };
+  }
+});
+</script>
+
+<style scoped>
+
+</style>
+
+<!-- 
+<template>
+  <ion-page>
     <ion-header>
       <ion-toolbar>
         <ion-title>The App of Aldric</ion-title>
@@ -12,10 +145,17 @@
         <ion-list-header>
           <ion-label>Arcane Artifacts Found</ion-label>
         </ion-list-header>
+        
+          <ion-label>
+            <h2>Misterious_Artifact</h2>
+            <p>00:00:00:00:00:AA</p>
+            <ion-button class="rune-button">Connect</ion-button>
+          </ion-label>
         <ion-item v-for="device in devices" :key="device.deviceId">
           <ion-label>
             <h2>{{ device.name || 'Unknown Artifact' }}</h2>
             <p>{{ device.deviceId }}</p>
+            <ion-button>Connect</ion-button>
           </ion-label>
         </ion-item>
       </ion-list>
@@ -103,63 +243,6 @@ export default defineComponent({
 });
 </script>
 
-
-<!---
-<template>
-  <ion-page>
-    <ion-header :translucent="true">
-      <ion-toolbar>
-        <ion-title>The App of Aldrin</ion-title>
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content :fullscreen="true">
-      <ion-header collapse="condense">
-        <ion-toolbar>
-          <ion-title size="large">Blank</ion-title>
-        </ion-toolbar>
-      </ion-header>
-
-      <div id="container">
-        <strong>Ready to create an app?</strong>
-        <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-      </div>
-      <ion-button router-link="/new">Navigate</ion-button>
-    </ion-content>
-  </ion-page>
-</template>
-
-<script setup lang="ts">
-import { IonButton, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
-</script>
-
 <style scoped>
-#container {
-  text-align: center;
-  
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-  
-  color: #8c8c8c;
-  
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
-}
 </style>
---->
+-->

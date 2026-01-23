@@ -1,2 +1,175 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+
+/* Custom font for that medieval feel */
+@import url('https://fonts.googleapis.com/css2?family=Caesar+Dressing&family=Chokokutai&&family=Metamorphous&family=Crimson+Text:wght@400;700&display=swap');
+
+:root {
+  /* The Base Color Palette */
+  /** Aged Wood - Now the Primary UI color **/
+  --ion-color-primary: #d4a373;
+  --ion-color-primary-rgb: 212, 163, 115;
+  --ion-color-primary-contrast: #3e2723; /* Dark brown text for contrast */
+  --ion-color-primary-shade: #bb8f65;
+  --ion-color-primary-tint: #d8ac81;
+
+  /** Arcane Teal - Secondary **/
+  --ion-color-secondary: #80ffdb;
+  --ion-color-secondary-rgb: 128, 255, 219;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #71e0c1;
+  --ion-color-secondary-tint: #8dffdf;
+
+  /** Sage Moss - Tertiary **/
+  --ion-color-tertiary: #ccd5ae;
+  --ion-color-tertiary-rgb: 204, 213, 174;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0, 0, 0;
+  --ion-color-tertiary-shade: #b4bb99;
+  --ion-color-tertiary-tint: #d1d9b6;
+
+  /** Parchment - Light **/
+  --ion-color-light: #fefae0;
+  --ion-color-light-rgb: 254, 250, 224;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #e0dcc5;
+  --ion-color-light-tint: #fefbe3;
+
+    /** Papaya Whip - Dark **/
+  --color-papaya-whip: #FAEDCD;
+  --color-tea-green: #CCD5AE;
+  --color-beige: #E9EDC9;
+
+  /** Magical Cyan - Reserved for Energy/Interaction **/
+  --magic-cyan: #72efdd;
+  --magic-glow: 0 0 15px #72efdd, 0 0 30px #72efdd;
+
+  /* Overall App Theme */
+  --ion-background-color: transparent; /* Allows our parchment image to show */
+  --ion-text-color: var(--aged-wood);
+  --aged-wood: var(--ion-color-primary);
+  --parchment: var(--ion-color-light);
+}
+/* 1. Background & Layout */
+body{
+    background: var(--ion-color-light);
+}
+
+.arcane-container {
+  /*background: url('/assets/bg-parchment.png') no-repeat center center / cover;*/
+  --background: transparent;
+}
+
+.content-wrapper {
+  padding: 20px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  font-family: 'Metamorphous', cursive;
+}
+
+/* 2. Custom Typography */
+.arcane-header {
+  background: var(--ion-color-primary);
+  padding: 40px 20px 10px;
+  text-align: center;
+  border-bottom: 2px solid var(--ion-color-primary-shade);
+}
+
+ion-toolbar::part(background) {
+  background: transparent;
+  border: 0;
+}
+
+.artifact-title {
+  font-size: 1.3rem;
+  font-family: 'Caesar Dressing', system-ui;
+  color: var(--ion-color-primary-contrast);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.list-header {
+  color: var(--aged-wood);
+  font-size: 1.1rem;
+  text-align: center;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(212, 163, 115, 0.4);
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+/* 3. The Rune Button (Applied your request) */
+
+.rune-button {
+  background: var(--aged-wood);
+  color: var(--ion-color-primary-contrast);
+  border: 2px solid var(--aged-wood);
+  padding: 15px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  font-weight: bold;
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+}
+
+.artifact-card .rune-button {
+  padding: 7px;
+  font-size: 0.9rem;
+  box-shadow: 1px 1px 3px var(--ion-color-primary-shade);
+}
+.rune-button.full-width { width: 100%; margin-bottom: 10px; }
+.rune-button.small { padding: 8px 15px; font-size: 0.8rem; }
+
+
+.rune-button:disabled {
+  background: var(--color-beige) !important;
+  border-color: var(--color-tea-green);
+  color: #1a4a44;
+  transform: scale(0.98);
+}
+
+/* The Requested Cyan Magic Glow */
+.rune-button:enabled:active {
+  background: var(--magic-cyan) !important;
+  border-color: var(--magic-cyan);
+  color: #1a4a44;
+  box-shadow: 0 0 20px var(--magic-cyan);
+  transform: scale(0.98);
+}
+
+/* 4. Artifact Card Styling */
+.artifact-card {
+  display: flex;
+  font-family: 'Chokokutai', system-ui;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-papaya-whip);
+  box-shadow: 0 0 7px var(--aged-wood);
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.artifact-info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #5d4037;
+}
+
+.artifact-info code {
+  font-size: 0.8rem;
+  color: rgba(93, 64, 55, 0.7);
+}
+
+.empty-state {
+  font-family: 'Crimson Text', serif;
+  text-align: center;
+  font-style: italic;
+  color: var(--aged-wood);
+  padding: 40px;
+}
