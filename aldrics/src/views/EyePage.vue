@@ -35,13 +35,23 @@
                     <ion-picker-column-option value="8">Fortaleza</ion-picker-column-option>
                 </ion-picker-column>
             </ion-picker>
-            <button id="scan-btn" :disabled="isSendButtonDisabled" @click="actionSend" class="rune-button full-width">
+            <button id="scan-btn" :disabled="isSendButtonDisabled" @click="sendDestinationToArtifact" class="rune-button full-width">
                     Enviar Destino
                 </button>
             <h2 class="list-header">Acciones Individuales</h2>
             <div class="action-stack">
-                <button id="scan-btn" :disabled="isScanButtonDisabled" @click="actionScan" class="rune-button full-width">
+                <button id="scan-btn" :disabled="isScanButtonDisabled" @click="sendScanToArtifact" class="rune-button full-width">
                     Buscar Destino
+                </button>
+            </div>
+            <div class="action-stack">
+                <button id="scan-btn" :disabled="isFailButtonDisabled" @click="sendFailToArtifact" class="rune-button full-width">
+                    Destino Incierto
+                </button>
+            </div>
+            <div class="action-stack">
+                <button id="scan-btn" :disabled="isStopButtonDisabled" @click="sendStopToArtifact" class="rune-button full-width">
+                    Detener Artefacto
                 </button>
             </div>
             <h2 class="list-header">Estado del Artefacto</h2>
@@ -109,6 +119,8 @@ const selectedPlace = ref('5');
 
 const isScanButtonDisabled = ref(false);
 const isSendButtonDisabled = ref(false);
+const isFailButtonDisabled = ref(false);
+const isStopButtonDisabled = ref(false);
 const isDisconnectButtonDisabled = ref(false);
 
 // Access the parameter in your script
@@ -119,10 +131,6 @@ onMounted(() => {
         connectArtifact(props.id);
     });
 })
-const actionScan = () => {
-  console.log('Scanning for artifacts...');
-};
-
 const directionChanged = (event: any) => {
     selectedDirection.value = event.detail.value;
     console.log('Selected direction:', selectedDirection.value);
@@ -133,47 +141,87 @@ const placeChanged = (event: any) => {
     console.log('Selected place:', selectedPlace.value);
 };
 
-const actionSend = async () => {
-    try {
+const sendDestinationToArtifact = () => {
+  try {
         isSendButtonDisabled.value = true;
         statusText.value = 'Enviando destino...';
-        await sendDestination();
-        statusText.value = 'Destino enviado';
-    } catch (error: any) {
+    
+        const btCommand = `CMD_MOVE_TO_0${selectedPlace.value}_${selectedDirection.value}`;
+      sendCommand(btCommand);
+  } catch (error: any) {
         console.error('Failed to send destination:', error);
         statusText.value = 'Error al enviar destino';
     } finally {
         isSendButtonDisabled.value = false;
     }
 };
-const sendDestination = async () => {
-  console.log('Sending destination...');
 
+const sendScanToArtifact = () => {
+  console.log('Scanning for artifacts...');
   try {
-    console.log('Test send');
-    await BleClient.write(
-      props.id,
-      ALDRICS_SERVICE,
-      ALDRICS_CHARACTERISTIC,
-      numbersToDataView([1, 0])
-    );
-    const btCommand = `CMD_MOVE_TO_0${selectedPlace.value}_${selectedDirection.value}`;
-    console.log('Command to send:', btCommand);
+        isScanButtonDisabled.value = true;
+        statusText.value = 'Buscando destino...';
     
-    const data: DataView = textToDataView(btCommand);
-    await BleClient.write(
-      props.id,
-      ALDRICS_SERVICE,
-      ALDRICS_CHARACTERISTIC,
-      data
-    );
+        const btCommand = `CMD_SCAN`;
+      sendCommand(btCommand);
   } catch (error: any) {
-    // Detailed logging is your best friend in mobile dev
-    console.error('Error writing to characteristic:', error);
-    console.error('Error Details:', JSON.stringify(error));
-    throw error;
-  }
+        console.error('Failed to send scan:', error);
+        statusText.value = 'Error al enviar escaneo';
+    } finally {
+        isScanButtonDisabled.value = false;
+    }
 };
+
+
+const sendStopToArtifact = () => {
+  console.log('Stoping artifacts actions...');
+  try {
+        isStopButtonDisabled.value = true;
+        statusText.value = 'Cancelando acciones...';
+    
+        const btCommand = `CMD_STOP`;
+      sendCommand(btCommand);
+  } catch (error: any) {
+        console.error('Failed to stop:', error);
+        statusText.value = 'Error al detener artefacto';
+    } finally {
+        isStopButtonDisabled.value = false;
+    }
+};
+
+const sendFailToArtifact = () => {
+  console.log('Destination not found...');
+  try {
+        isStopButtonDisabled.value = true;
+        statusText.value = 'Destino incierto...';
+    
+        const btCommand = `CMD_LOST`;
+      sendCommand(btCommand);
+  } catch (error: any) {
+        console.error('Failed to stop:', error);
+        statusText.value = 'Error al detener artefacto';
+    } finally {
+        isStopButtonDisabled.value = false;
+    }
+};
+
+    const sendCommand = async (command: string) => {
+        try {
+            console.log('Sending command:', command);
+            const data: DataView = textToDataView(command);
+            await BleClient.write(
+                props.id,
+                ALDRICS_SERVICE,
+                ALDRICS_CHARACTERISTIC,
+                data
+            );
+        } catch (error) {
+            console.error('Failed to send command:', error);
+          console.error('Error Details:', JSON.stringify(error));
+          throw error;
+        }
+    };
+
     const disconnect = () => {
         disconectArtifact(props.id);
         if (ionRouter.canGoBack()) {
