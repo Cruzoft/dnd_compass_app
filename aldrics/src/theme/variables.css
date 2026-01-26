@@ -41,6 +41,7 @@ http://ionicframework.com/docs/theming/ */
   --color-papaya-whip: #FAEDCD;
   --color-tea-green: #CCD5AE;
   --color-beige: #E9EDC9;
+  --color-chocolate-warn: #D76D34;
 
   /** Magical Cyan - Reserved for Energy/Interaction **/
   --magic-cyan: #72efdd;
@@ -54,12 +55,11 @@ http://ionicframework.com/docs/theming/ */
 }
 /* 1. Background & Layout */
 body{
-    background: var(--ion-color-light);
+    background: url('../assets/img/bg-parchment2.png') no-repeat fixed center/cover;
 }
 
-.arcane-container {
-  /*background: url('/assets/bg-parchment.png') no-repeat center center / cover;*/
-  --background: transparent;
+ion-content.arcane-container {
+    --background: transparent;
 }
 
 .content-wrapper {
@@ -70,16 +70,49 @@ body{
   font-family: 'Metamorphous', cursive;
 }
 
+.artifact .content-wrapper {
+    background: var(--ion-color-light);
+}
+
+ion-picker {
+    --highlight-background: var(--magic-cyan);
+    --highlight-border-radius: 5px;
+    --fade-background-rgb: var(--ion-color-light-rgb)
+}
+
+ion-picker-column-option {
+    font-weight: bold;
+    font-style: italic;
+    -webkit-text-fill-color: #5d4037;
+  }
 /* 2. Custom Typography */
 .arcane-header {
   background: var(--ion-color-primary);
-  padding: 40px 20px 10px;
+  padding: 20px 20px 10px;
   text-align: center;
   border-bottom: 2px solid var(--ion-color-primary-shade);
 }
 
-ion-toolbar::part(background) {
+.artifact-header {
+  background: var(--ion-color-primary);
+  padding: 0 20px;
+  text-align: center;
+  border-bottom: 2px solid var(--ion-color-primary-shade);
+}
+
+.artifact-footbar {
+  background: var(--ion-color-primary);
+  padding: 0;
+  text-align: center;
+  border-bottom: 2px solid var(--ion-color-primary-shade);
+}
+ion-toolbar::part(background), ion-footer::part(background) {
   background: transparent;
+  border: 0;
+}
+
+.footer-md {
+  box-shadow: none;
   border: 0;
 }
 
@@ -116,6 +149,18 @@ ion-toolbar::part(background) {
   cursor: pointer;
 }
 
+.artifact .rune-button {
+  box-shadow: 2px 2px 5px var(--ion-color-primary-shade);
+}
+
+ion-footer .rune-button {
+  width: 90%;
+  margin: 0 auto 10px auto;
+  display: block;
+  font-size: 1rem;
+  box-shadow: 2px 2px 5px var(--ion-color-primary-contrast);
+}
+
 .artifact-card .rune-button {
   padding: 7px;
   font-size: 0.9rem;
@@ -128,6 +173,7 @@ ion-toolbar::part(background) {
 .rune-button:disabled {
   background: var(--color-beige) !important;
   border-color: var(--color-tea-green);
+  box-shadow: none;
   color: #1a4a44;
   transform: scale(0.98);
 }
@@ -139,6 +185,12 @@ ion-toolbar::part(background) {
   color: #1a4a44;
   box-shadow: 0 0 20px var(--magic-cyan);
   transform: scale(0.98);
+}
+
+.rune-button-warn {
+  background: var(--color-chocolate-warn);
+  color: var(--ion-color-primary-contrast);
+  border: 2px solid var(--color-chocolate-warn);
 }
 
 /* 4. Artifact Card Styling */

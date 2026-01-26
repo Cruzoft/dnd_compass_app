@@ -12,12 +12,19 @@ const routes: Array<RouteRecordRaw> = [
     path: '/home',
     name: 'Home',
     component: HomePage
+    },
+    {
+      path: '/new',
+      name: 'New',
+      component: NewPage
   },
   {
-    path: '/new',
-    name: 'New',
-    component: NewPage
-  }
+    path: '/eye/:id',
+    name: 'Eye',
+    component: () => import('../views/EyePage.vue'),
+    props: true, // Enables passing route params as props
+  },
+
 ]
 
 const router = createRouter({

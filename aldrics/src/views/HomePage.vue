@@ -2,13 +2,13 @@
   <ion-page>
     <ion-header class="arcane-header">
       <ion-toolbar class="arcane-toolbar">
-        <ion-title class="artifact-title">The App of Aldric</ion-title>
+        <ion-title class="artifact-title">La App de Aldric</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true" class="arcane-container">
       <div class="content-wrapper">
         <div class="artifact-list-container">
-          <h2 class="list-header">Arcane Artifacts</h2>
+          <h2 class="list-header">Artefactos Arcanos</h2>
           
           <div id="state-txt" v-if="devices.length === 0" class="empty-state">
             {{ statusText }}
@@ -47,7 +47,7 @@
          <div class="content-wrapper">
            <div class="action-stack">
              <button id="seek-artifacts-btn" :disabled="isSeekButtonDisabled" @click="findArtifacts" class="rune-button full-width">
-               <ion-icon :icon="search"/>Seek for Artifacts
+               <ion-icon :icon="search"/>Detectar Artefactos
               </button>
             </div>
           </div>
@@ -61,16 +61,19 @@
 import { defineComponent, ref } from 'vue';
 import { IonIcon,IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonFooter, IonButton, IonList, IonItem, IonLabel, IonListHeader } from '@ionic/vue';
 import { BluetoothLe, numberToUUID } from '@capacitor-community/bluetooth-le';
+import { useRouter } from 'vue-router'; // Import useRouter
 import { bluetooth, search } from 'ionicons/icons'; // Import specific icons
 
 export default defineComponent({
   name: 'HomePage',
   components: { IonPage, IonContent, IonFooter, IonHeader, IonToolbar, IonTitle, IonButton, IonList, IonItem, IonLabel, IonListHeader, IonIcon },
   setup() {
+    const router = useRouter(); // Get the router instance
+
     const devices = ref<any[]>([]);
     const ALDRICS_SERVICE = numberToUUID(0xFFE0);
 
-    const statusText = ref('No magical signatures found...');
+    const statusText = ref('Sin rastros de magia cercanos...');
     const isSeekButtonDisabled = ref(false);
 
     const findArtifacts = async () => {
@@ -80,7 +83,7 @@ export default defineComponent({
 
     const initializeBluetooth = async () => {
       try {
-        statusText.value = 'Initializing magical sensors...';
+        statusText.value = 'Iniciando sensores mágicos...';
         isSeekButtonDisabled.value = true;
         await BluetoothLe.initialize();
         const isEnabled = await BluetoothLe.isEnabled();
@@ -88,7 +91,7 @@ export default defineComponent({
           await BluetoothLe.requestEnable();
         }
       } catch (error) {
-        statusText.value = 'No magical signatures found...';
+        statusText.value = 'Sin rastros de magia cercanos...';
         isSeekButtonDisabled.value = false;
         console.error('Bluetooth initialization failed:', error);
       }
@@ -97,7 +100,7 @@ export default defineComponent({
     const startScan = async () => {
       devices.value = [];
       try {
-        statusText.value = 'Seeking magical signatures...';
+        statusText.value = 'Buscando rastros de magia...';
         await BluetoothLe.requestLEScan({ services: [ALDRICS_SERVICE] });
         BluetoothLe.addListener('onScanResult', (result) => {
           if (result.device && !devices.value.some(d => d.deviceId === result.device.deviceId)) {
@@ -106,19 +109,23 @@ export default defineComponent({
         });
         setTimeout(async () => { 
           await BluetoothLe.stopLEScan();
-          statusText.value = 'No magical signatures found...';
+          statusText.value = 'Sin rastros de magia cercanos...';
           isSeekButtonDisabled.value = false;
           console.log('Scanning stopped');
       }, 5000);
       } catch (error) {
-        statusText.value = 'No magical signatures found...';
+        statusText.value = 'Sin rastros de magia cercanos...';
         isSeekButtonDisabled.value = false;
         console.error('Scan failed:', error);
       }
     };
 
     const connect = (device: any) => {
-      console.log("Binding to artifact:", device.name);
+      /*console.log("Binding to artifact:", device.name || 'Unknown Artifact');*/
+      router.push({ 
+        name: 'Eye', 
+        params: { id: device.deviceId } 
+      });
     };
 
     return { devices, statusText, isSeekButtonDisabled, findArtifacts, connect, bluetooth, search };
