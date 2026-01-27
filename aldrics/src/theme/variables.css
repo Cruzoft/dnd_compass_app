@@ -5,57 +5,91 @@ http://ionicframework.com/docs/theming/ */
 @import url('https://fonts.googleapis.com/css2?family=Caesar+Dressing&family=Chokokutai&&family=Metamorphous&family=Crimson+Text:wght@400;700&display=swap');
 
 :root {
-  /* The Base Color Palette */
-  /** Aged Wood - Now the Primary UI color **/
-  --ion-color-primary: #d4a373;
-  --ion-color-primary-rgb: 212, 163, 115;
-  --ion-color-primary-contrast: #3e2723; /* Dark brown text for contrast */
-  --ion-color-primary-shade: #bb8f65;
-  --ion-color-primary-tint: #d8ac81;
+  /* =========================================================
+     THE SPECTRAL VIOLET PALETTE
+     https://coolors.co/08020d-2e004f-8b26ff-d8b4fe-c2ffd9
+     ========================================================= */
 
-  /** Arcane Teal - Secondary **/
-  --ion-color-secondary: #80ffdb;
-  --ion-color-secondary-rgb: 128, 255, 219;
-  --ion-color-secondary-contrast: #000000;
-  --ion-color-secondary-contrast-rgb: 0, 0, 0;
-  --ion-color-secondary-shade: #71e0c1;
-  --ion-color-secondary-tint: #8dffdf;
+  /** Primary - Electric Violet (Action Principal) **/
+  --ion-color-primary: #8b26ff;
+  --ion-color-primary-rgb: 139, 38, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #7a21e0;
+  --ion-color-primary-tint: #973cff;
 
-  /** Sage Moss - Tertiary **/
-  --ion-color-tertiary: #ccd5ae;
-  --ion-color-tertiary-rgb: 204, 213, 174;
+  /** Secondary - Russian Violet (Arcane Shadow) **/
+  --ion-color-secondary: #4F518C;
+  --ion-color-secondary-rgb: 46, 0, 79;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #907AD6;
+  --ion-color-secondary-tint: #431a61;
+
+  /** Tertiary - Crystal Mauve (Glowing Rune) **/
+  --ion-color-tertiary: #d8b4fe;
+  --ion-color-tertiary-rgb: 216, 180, 254;
   --ion-color-tertiary-contrast: #000000;
   --ion-color-tertiary-contrast-rgb: 0, 0, 0;
-  --ion-color-tertiary-shade: #b4bb99;
-  --ion-color-tertiary-tint: #d1d9b6;
+  --ion-color-tertiary-shade: #be9ee0;
+  --ion-color-tertiary-tint: #dcbcff;
 
-  /** Parchment - Light **/
-  --ion-color-light: #fefae0;
-  --ion-color-light-rgb: 254, 250, 224;
-  --ion-color-light-contrast: #000000;
-  --ion-color-light-contrast-rgb: 0, 0, 0;
-  --ion-color-light-shade: #e0dcc5;
-  --ion-color-light-tint: #fefbe3;
+  /** Success Flash - Mint/White Magic **/
+  --ion-color-success: #c2ffd9;
+  --ion-color-success-rgb: 194, 255, 217;
+  --ion-color-success-contrast: #000000;
+  --ion-color-success-shade: #abe0bf;
+  --ion-color-success-tint: #c8ffdd;
 
-    /** Papaya Whip - Dark **/
-  --color-papaya-whip: #FAEDCD;
-  --color-tea-green: #CCD5AE;
-  --color-beige: #E9EDC9;
-  --color-chocolate-warn: #D76D34;
+  /** Dark/Void Background **/
+  --ion-color-dark: #08020d;
+  --ion-color-dark-rgb: 8, 2, 13;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-shade: #07020b;
+  --ion-color-dark-tint: #211b25;
 
-  /** Magical Cyan - Reserved for Energy/Interaction **/
-  --magic-cyan: #72efdd;
-  --magic-glow: 0 0 15px #72efdd, 0 0 30px #72efdd;
+  /** Warning/Error - Ember Pulse **/
+  --ion-color-danger: #ff4d4d;
+  --ion-color-danger-shade: #e04444;
+  --ion-color-danger-tint: #ff5f5f;
 
-  /* Overall App Theme */
-  --ion-background-color: transparent; /* Allows our parchment image to show */
-  --ion-text-color: var(--aged-wood);
-  --aged-wood: var(--ion-color-primary);
-  --parchment: var(--ion-color-light);
+  /* =========================================================
+     MAGICAL SPECIFIC VARIABLES
+     ========================================================= */
+  
+  --arcane-void: #08020d; 
+  --arcane-depth: #2e004f;
+  --arcane-mist: #2C2A4A;
+  --arcane-mist-rgb: 44, 42, 74;
+  
+  --magic-violet: #8b26ff;
+  --magic-violet-light: #907AD6;
+  --magic-glow-color: #bd00ff;
+  --magic-whisper: #d8b4fe;
+  --magic-success: #c2ffd9;
+  
+  /* Dynamic shadows for Rune Buttons */
+  --magic-glow: 0 0 15px var(--magic-glow-color), 0 0 30px rgba(139, 38, 255, 0.4);
+  --magic-energy: rgba(189, 0, 255, 0.4);
+
+  /* =========================================================
+     OVERALL APP THEME OVERRIDES
+     ========================================================= */
+  
+  --ion-background-color: var(--arcane-void);
+  --ion-text-color: #ffffff;
+  
+  /* Map legacy variables to new palette for backward compatibility */
+  --aged-wood: var(--ion-color-tertiary); /* Now the glowing rune text */
+  --parchment: var(--arcane-depth);      /* Now the dark container color */
+  
+  --ion-toolbar-background: #120521;
+  --ion-toolbar-color: var(--magic-whisper);
 }
 /* 1. Background & Layout */
 body{
-    background: url('../assets/img/bg-parchment2.png') no-repeat fixed center/cover;
+    /*background: url('../assets/img/bg-parchment2.png') no-repeat fixed center/cover;*/
+    background: var(--arcane-mist);
 }
 
 ion-content.arcane-container {
@@ -71,48 +105,130 @@ ion-content.arcane-container {
 }
 
 .artifact .content-wrapper {
-    background: var(--ion-color-light);
+    background: var(--arcane-mist);
 }
 
 ion-picker {
-    --highlight-background: var(--magic-cyan);
+    --highlight-background: var(--magic-whisper);
     --highlight-border-radius: 5px;
-    --fade-background-rgb: var(--ion-color-light-rgb)
+    --fade-background-rgb: var(--arcane-mist-rgb)
 }
 
 ion-picker-column-option {
     font-weight: bold;
     font-style: italic;
-    -webkit-text-fill-color: #5d4037;
+    -webkit-text-fill-color: var(--ion-color-secondary);
   }
+
+.arcane-modal {
+  /* This ensures the native animation targets our desired opacity */
+  --backdrop-opacity: 0.9;
+  }
+
+ion-modal::part(content) {
+  background: var(--ion-color-secondary);
+  width: 90%;
+  height: 80%;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 25px var(--magic-glow-color), 0 0 40px var(--magic-glow-color);
+}
+
+
+ion-modal ion-content::part(background) {
+  background: var(--arcane-mist);
+}
+
+/* This targets the backdrop specifically within the modal */
+ion-modal::part(backdrop) {
+  /* 1. Set the base magical colors */
+  background: radial-gradient(circle at center, 
+    var(--magic-energy) 0%, 
+    var(--arcane-depth) 70%, 
+    var(--arcane-void) 100%);
+
+  opacity: 1 !important;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  
+  animation: arcaneVioletPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes arcaneVioletPulse {
+  0% {
+    filter: brightness(0.7) hue-rotate(0deg);
+    background-size: 100% 100%;
+  }
+  50% {
+    filter: brightness(1.1) hue-rotate(15deg);
+    /* Subtle breathing effect */
+    background-size: 110% 110%;
+  }
+  100% {
+    filter: brightness(0.9) hue-rotate(-5deg);
+    background-size: 100% 100%;
+  }
+}
+
+ion-icon {
+  margin-right: 6px;
+  margin-bottom: -4px;
+  font-size: 1.4em;
+}
+
+ion-title ion-icon {
+  margin-right: 6px;
+  margin-bottom: -7px;
+  font-size: 1.4em;
+}
+
+.artifact-card ion-icon {
+  margin-right: 1px;
+  margin-bottom: 0;
+}
+
 /* 2. Custom Typography */
+
 .arcane-header {
-  background: var(--ion-color-primary);
+  background: var(--ion-color-secondary);
   padding: 20px 20px 10px;
   text-align: center;
-  border-bottom: 2px solid var(--ion-color-primary-shade);
+  border-bottom: 2px solid var(--ion-color-secondary-shade);
 }
 
 .artifact-header {
-  background: var(--ion-color-primary);
+  background: var(--ion-color-secondary);
   padding: 0 20px;
   text-align: center;
-  border-bottom: 2px solid var(--ion-color-primary-shade);
+  border-bottom: 2px solid var(--ion-color-secondary-shade);
+}
+
+.arcane-toolbar .status-bar {
+  font-size: 0.9rem;
+  color: var(--ion-color-secondary-contrast);
+  margin-top: 5px;
+  font-style: italic;
 }
 
 .artifact-footbar {
-  background: var(--ion-color-primary);
+  background: var(--ion-color-secondary);
   padding: 0;
   text-align: center;
-  border-bottom: 2px solid var(--ion-color-primary-shade);
+  border-top: 2px solid var(--ion-color-secondary-shade);
 }
-ion-toolbar::part(background), ion-footer::part(background) {
-  background: transparent;
+
+.artifact-footbar .footer-md {
+  box-shadow: 0 0 5px var(--ion-color-secondary-shade);
+  border-top: 2px solid var(--ion-color-secondary-shade);
+}
+
+.arcabe-footbar .footer-md {
+  box-shadow: none;
   border: 0;
 }
 
-.footer-md {
-  box-shadow: none;
+ion-toolbar::part(background), ion-footer::part(background) {
+  background: transparent;
   border: 0;
 }
 
@@ -130,7 +246,7 @@ ion-toolbar::part(background), ion-footer::part(background) {
   font-size: 1.1rem;
   text-align: center;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(212, 163, 115, 0.4);
+  border-bottom: 1px solid var(--ion-color-primary-tint);
   padding-bottom: 5px;
   margin-bottom: 15px;
 }
@@ -138,19 +254,22 @@ ion-toolbar::part(background), ion-footer::part(background) {
 /* 3. The Rune Button (Applied your request) */
 
 .rune-button {
-  background: var(--aged-wood);
-  color: var(--ion-color-primary-contrast);
-  border: 2px solid var(--aged-wood);
+  background: var(--arcane-void);
+  border: 1px solid var(--magic-violet-light);
+  box-shadow: 0 0 10px var(--magic-violet-light);
+  color: var(--magic-whisper);
+  text-shadow: 0 0 5px var(--magic-glow);
+  transition: all 0.3s ease;
+
   padding: 15px;
   border-radius: 8px;
   text-transform: uppercase;
   font-weight: bold;
-  transition: all 0.15s ease-out;
   cursor: pointer;
 }
 
 .artifact .rune-button {
-  box-shadow: 2px 2px 5px var(--ion-color-primary-shade);
+  box-shadow: 2px 2px 3px var(--magic-violet-light);
 }
 
 ion-footer .rune-button {
@@ -158,7 +277,7 @@ ion-footer .rune-button {
   margin: 0 auto 10px auto;
   display: block;
   font-size: 1rem;
-  box-shadow: 2px 2px 5px var(--ion-color-primary-contrast);
+  box-shadow: 2px 2px 5px var(--magic-violet-light);
 }
 
 .artifact-card .rune-button {
@@ -167,6 +286,7 @@ ion-footer .rune-button {
   box-shadow: 1px 1px 3px var(--ion-color-primary-shade);
 }
 .rune-button.full-width { width: 100%; margin-bottom: 10px; }
+.rune-button.half-width { width: 48%; margin: 0 1% 10px; }
 .rune-button.small { padding: 8px 15px; font-size: 0.8rem; }
 
 
@@ -180,17 +300,18 @@ ion-footer .rune-button {
 
 /* The Requested Cyan Magic Glow */
 .rune-button:enabled:active {
-  background: var(--magic-cyan) !important;
-  border-color: var(--magic-cyan);
-  color: #1a4a44;
-  box-shadow: 0 0 20px var(--magic-cyan);
+  background: var(--magic-whisper) !important;
+  border-color: var(--magic-violet);
+  color: var(--arcane-void);
+  box-shadow: 0 0 25px var(--magic-glow-color), 0 0 40px var(--magic-glow-color);
   transform: scale(0.98);
+
 }
 
 .rune-button-warn {
-  background: var(--color-chocolate-warn);
+  background: var(--arcane-depth);
   color: var(--ion-color-primary-contrast);
-  border: 2px solid var(--color-chocolate-warn);
+  border: 2px solid var(--arcane-depth);
 }
 
 /* 4. Artifact Card Styling */
@@ -199,7 +320,7 @@ ion-footer .rune-button {
   font-family: 'Chokokutai', system-ui;
   justify-content: space-between;
   align-items: center;
-  background: var(--color-papaya-whip);
+  background: var(--ion-color-dark-tint);
   box-shadow: 0 0 7px var(--aged-wood);
   border: 1px solid rgba(212, 163, 115, 0.3);
   padding: 10px;
@@ -210,12 +331,12 @@ ion-footer .rune-button {
 .artifact-info h3 {
   margin: 0;
   font-size: 1.2rem;
-  color: #5d4037;
+  color: var(--ion-color-tertiary);
 }
 
 .artifact-info code {
   font-size: 0.8rem;
-  color: rgba(93, 64, 55, 0.7);
+  color: var(--ion-color-tertiary-shade);
 }
 
 .empty-state {

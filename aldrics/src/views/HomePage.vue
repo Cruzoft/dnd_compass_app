@@ -41,13 +41,13 @@
       </div>
     </ion-content>
 
-    <ion-footer>
+    <ion-footer  class="arcane-footer">
       <ion-toolbar>
         <!-- Use "expand" to make the button full width -->
          <div class="content-wrapper">
            <div class="action-stack">
              <button id="seek-artifacts-btn" :disabled="isSeekButtonDisabled" @click="findArtifacts" class="rune-button full-width">
-               <ion-icon :icon="search"/>Detectar Artefactos
+                Detectar Artefactos
               </button>
             </div>
           </div>

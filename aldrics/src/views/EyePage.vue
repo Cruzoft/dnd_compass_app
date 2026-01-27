@@ -1,17 +1,39 @@
 <template>
   <ion-page>
     <ion-header class="artifact-header">
-      <ion-toolbar class="arcane-toolbar">
-        <ion-title class="artifact-title">El Ojo de Aldric</ion-title>
-        <ion-buttons slot="start">
-          <ion-back-button default-href="/" @click="disconnect" text=""></ion-back-button>
-        </ion-buttons>
+      <ion-toolbar hideBackButton="true" class="arcane-toolbar">
+        <ion-title class="artifact-title"><ion-icon :icon="compassOutline"></ion-icon>El Ojo de Aldric</ion-title>
+        <div class="status-bar">~ {{ statusText }} ~</div>
       </ion-toolbar>
     </ion-header>
 
     <ion-content  class="artifact" :fullscreen="true">
         <div class="content-wrapper">
-            <h2 class="list-header">Acción Principal</h2>
+            <h2 class="list-header">Accionar</h2>
+            <div class="action-stack">
+                <button id="open-modal" class="rune-button full-width">
+                    <ion-icon :icon="compassOutline"></ion-icon>Iniciar Búsqueda
+                </button>
+            </div>
+            <h2 class="list-header">Extras</h2>
+            <div class="action-stack">
+                <button id="scan-btn" :disabled="isStopButtonDisabled" @click="sendStopToArtifact" class="rune-button full-width">
+                    <ion-icon :icon="closeCircleOutline"></ion-icon>Detener Artefacto
+                </button>
+            </div>
+            <h2 class="list-header">Estado del Artefacto</h2>
+            <p>
+                ID Mágico: {{ props.id }}<br><br>
+                Versión Mágica: v0.1.1<br><br>
+            </p>
+        </div>
+    <ion-modal ref="modal" trigger="open-modal" @willDismiss="onWillDismiss" class="arcane-modal">
+      <ion-header>
+        <ion-toolbar>
+          <ion-title><ion-icon :icon="compassOutline"></ion-icon>Selecciona el Destino</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
             <ion-picker>
                 <ion-picker-column @ionChange="directionChanged($event)" value="S">
                     <ion-picker-column-option value="N">Norte</ion-picker-column-option>
@@ -35,34 +57,15 @@
                     <ion-picker-column-option value="8">Fortaleza</ion-picker-column-option>
                 </ion-picker-column>
             </ion-picker>
-            <button id="scan-btn" :disabled="isSendButtonDisabled" @click="sendDestinationToArtifact" class="rune-button full-width">
-                    Enviar Destino
-                </button>
-            <h2 class="list-header">Acciones Individuales</h2>
-            <div class="action-stack">
-                <button id="scan-btn" :disabled="isScanButtonDisabled" @click="sendScanToArtifact" class="rune-button full-width">
-                    Buscar Destino
-                </button>
-            </div>
-            <div class="action-stack">
-                <button id="scan-btn" :disabled="isFailButtonDisabled" @click="sendFailToArtifact" class="rune-button full-width">
-                    Destino Incierto
-                </button>
-            </div>
-            <div class="action-stack">
-                <button id="scan-btn" :disabled="isStopButtonDisabled" @click="sendStopToArtifact" class="rune-button full-width">
-                    Detener Artefacto
-                </button>
-            </div>
-            <h2 class="list-header">Estado del Artefacto</h2>
-            <p>
-                Conección: {{ statusText }}<br><br>
-                Acción Actual: N/A <br><br>
-                ID Mágico: {{ props.id }}<br><br>
-                Versión Mágica: v0.1.1<br><br>
-            </p>
-        </div>
 
+            <button id="scan-btn" :disabled="isSendButtonDisabled" @click="sendDestinationToArtifact" class="rune-button half-width">
+                    <ion-icon :icon="checkmarkCircleOutline"></ion-icon>Enviar Destino
+                </button>
+                <button id="scan-btn" :disabled="isFailButtonDisabled" @click="sendFailToArtifact" class="rune-button half-width">
+                    <ion-icon :icon="closeCircleOutline"></ion-icon>Destino Incierto
+                </button>
+      </ion-content>
+    </ion-modal>
     </ion-content>
 
     <ion-footer class="artifact-footbar">
@@ -71,7 +74,7 @@
          <div class="content-wrapper">
            <div class="action-stack">
              <button id="disconnect-artifacts-btn" :disabled="isDisconnectButtonDisabled" @click="disconnect" class="rune-button rune-button-warn full-width">
-               Desconectar Artefacto
+               <ion-icon :icon="close"></ion-icon>Desconectar Artefacto
               </button>
             </div>
           </div>
@@ -88,6 +91,9 @@ import {
   IonButton,
   IonContent,
   IonHeader,
+  IonModal,
+  IonBackdrop,
+  IonFooter,
   IonIcon,
   IonItem,
   IonLabel,
@@ -99,7 +105,10 @@ import {
   IonPickerColumnOption
 } from '@ionic/vue';
 import { ref, onMounted } from 'vue';
-import { BleClient, numbersToDataView, textToDataView } from '@capacitor-community/bluetooth-le';
+import { OverlayEventDetail } from '@ionic/core/components';
+
+import { compassOutline, checkmarkCircleOutline, closeCircleOutline, close } from 'ionicons/icons'; // Import specific icons
+import { BleClient, textToDataView } from '@capacitor-community/bluetooth-le';
 
 const content = ref();
 const props = defineProps({
@@ -122,6 +131,23 @@ const isSendButtonDisabled = ref(false);
 const isFailButtonDisabled = ref(false);
 const isStopButtonDisabled = ref(false);
 const isDisconnectButtonDisabled = ref(false);
+
+
+  const modal = ref();
+  const input = ref();
+
+  const cancel = () => modal.value.$el.dismiss(null, 'cancel');
+
+  const confirm = () => {
+    const name = input.value.$el.value;
+    modal.value.$el.dismiss(name, 'confirm');
+  };
+
+  const onWillDismiss = (event: CustomEvent<OverlayEventDetail>) => {
+    if (event.detail.role === 'confirm') {
+      console.log(`Hello, ${event.detail.data}!`);
+    }
+  };
 
 // Access the parameter in your script
 console.log('User ID:', props.id);
