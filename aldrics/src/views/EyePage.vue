@@ -33,7 +33,7 @@
                 Versión Mágica: v0.1.1<br><br>
             </p>
         </div>
-    <ion-modal ref="modal" trigger="open-modal" :tappable="false" class="arcane-modal"
+    <ion-modal ref="modal" trigger="open-modal" :tappable="false" class="arcane-modal" backdropDismiss="false"
       @ionModalWillPresent="eyeModalWillPresent"
       @willDismiss="eyeModalWillDismiss">
       <ion-header>

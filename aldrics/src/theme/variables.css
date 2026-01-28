@@ -195,8 +195,8 @@ ion-icon {
 ion-title ion-icon {
   margin-right: 8px;
   margin-top: 6px;
-  margin-bottom: -9px;
-  font-size: 1.4em;
+  margin-bottom: -8px;
+  font-size: 1.2em;
 }
 
 .artifact-card ion-icon {
@@ -250,7 +250,7 @@ ion-toolbar::part(background), ion-footer::part(background) {
 }
 
 .arcane-title {
-  font-size: 4rem;
+  font-size: clamp(2rem, 4vw, 4rem);
   font-family: 'Odinson', system-ui;
   color: var(--ion-color-primary-contrast);
   text-transform: uppercase;
@@ -259,7 +259,8 @@ ion-toolbar::part(background), ion-footer::part(background) {
 }
 
 .artifact-title {
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-top: 15px;
 }
 
 .list-header {
