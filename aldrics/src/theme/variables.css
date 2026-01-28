@@ -4,6 +4,21 @@ http://ionicframework.com/docs/theming/ */
 /* Custom font for that medieval feel */
 @import url('https://fonts.googleapis.com/css2?family=Caesar+Dressing&family=Chokokutai&&family=Metamorphous&family=Crimson+Text:wght@400;700&display=swap');
 
+@font-face {
+  font-family: 'Odinson'; /* Name you'll use in your CSS */
+  src: url('../assets/fonts/f-odinson.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Skavenzoexy'; /* Name you'll use in your CSS */
+  src: url('../assets/fonts/f-skavenzoexy.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
 :root {
   /* =========================================================
      THE SPECTRAL VIOLET PALETTE
@@ -67,6 +82,7 @@ http://ionicframework.com/docs/theming/ */
   --magic-glow-color: #bd00ff;
   --magic-whisper: #d8b4fe;
   --magic-success: #c2ffd9;
+  --magic-out: #CDDAEC;
   
   /* Dynamic shadows for Rune Buttons */
   --magic-glow: 0 0 15px var(--magic-glow-color), 0 0 30px rgba(139, 38, 255, 0.4);
@@ -88,8 +104,8 @@ http://ionicframework.com/docs/theming/ */
 }
 /* 1. Background & Layout */
 body{
-    /*background: url('../assets/img/bg-parchment2.png') no-repeat fixed center/cover;*/
-    background: var(--arcane-mist);
+    background: url('../assets/img/bg-mist.png') no-repeat fixed center/cover;
+    /*background: var(--arcane-mist);*/
 }
 
 ion-content.arcane-container {
@@ -177,8 +193,9 @@ ion-icon {
 }
 
 ion-title ion-icon {
-  margin-right: 6px;
-  margin-bottom: -7px;
+  margin-right: 8px;
+  margin-top: 6px;
+  margin-bottom: -9px;
   font-size: 1.4em;
 }
 
@@ -232,13 +249,17 @@ ion-toolbar::part(background), ion-footer::part(background) {
   border: 0;
 }
 
-.artifact-title {
-  font-size: 1.3rem;
-  font-family: 'Caesar Dressing', system-ui;
+.arcane-title {
+  font-size: 4rem;
+  font-family: 'Odinson', system-ui;
   color: var(--ion-color-primary-contrast);
   text-transform: uppercase;
   letter-spacing: 3px;
   margin: 0;
+}
+
+.artifact-title {
+    font-size: 2rem;
 }
 
 .list-header {
@@ -291,10 +312,10 @@ ion-footer .rune-button {
 
 
 .rune-button:disabled {
-  background: var(--color-beige) !important;
-  border-color: var(--color-tea-green);
+  background: var(--magic-out) !important;
+  border-color: var(--magic-violet-light);
   box-shadow: none;
-  color: #1a4a44;
+  color: var(--magic-violet-light);
   transform: scale(0.98);
 }
 
@@ -337,6 +358,7 @@ ion-footer .rune-button {
 .artifact-info code {
   font-size: 0.8rem;
   color: var(--ion-color-tertiary-shade);
+  font-family: 'Skavenzoexy', system-ui;
 }
 
 .empty-state {

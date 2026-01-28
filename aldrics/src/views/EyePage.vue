@@ -2,7 +2,7 @@
   <ion-page>
     <ion-header class="artifact-header">
       <ion-toolbar hideBackButton="true" class="arcane-toolbar">
-        <ion-title class="artifact-title"><ion-icon :icon="compassOutline"></ion-icon>El Ojo de Aldric</ion-title>
+        <ion-title class="arcane-title artifact-title"><ion-icon :icon="compassOutline"></ion-icon>El Ojo de Aldric</ion-title>
         <div class="status-bar">~ {{ statusText }} ~</div>
       </ion-toolbar>
     </ion-header>
@@ -20,6 +20,12 @@
                 <button id="scan-btn" :disabled="isStopButtonDisabled" @click="sendStopToArtifact" class="rune-button full-width">
                     <ion-icon :icon="closeCircleOutline"></ion-icon>Detener Artefacto
                 </button>
+                <!--<button id="scan-btn" :disabled="isStopButtonDisabled" @click="sendStopToArtifact" class="rune-button full-width">
+                    <ion-icon :icon="closeCircleOutline"></ion-icon>Señal de Alerta
+                </button>
+                <button id="scan-btn" :disabled="isStopButtonDisabled" @click="sendStopToArtifact" class="rune-button full-width">
+                    <ion-icon :icon="closeCircleOutline"></ion-icon>Peligro Inminente
+                </button>-->
             </div>
             <h2 class="list-header">Estado del Artefacto</h2>
             <p>
@@ -27,7 +33,9 @@
                 Versión Mágica: v0.1.1<br><br>
             </p>
         </div>
-    <ion-modal ref="modal" trigger="open-modal" @willDismiss="onWillDismiss" class="arcane-modal">
+    <ion-modal ref="modal" trigger="open-modal" :tappable="false" class="arcane-modal"
+      @ionModalWillPresent="eyeModalWillPresent"
+      @willDismiss="eyeModalWillDismiss">
       <ion-header>
         <ion-toolbar>
           <ion-title><ion-icon :icon="compassOutline"></ion-icon>Selecciona el Destino</ion-title>
@@ -58,10 +66,10 @@
                 </ion-picker-column>
             </ion-picker>
 
-            <button id="scan-btn" :disabled="isSendButtonDisabled" @click="sendDestinationToArtifact" class="rune-button half-width">
+            <button id="scan-btn" :disabled="isSendButtonDisabled" @click="sendDestinationToArtifact" class="rune-button full-width">
                     <ion-icon :icon="checkmarkCircleOutline"></ion-icon>Enviar Destino
                 </button>
-                <button id="scan-btn" :disabled="isFailButtonDisabled" @click="sendFailToArtifact" class="rune-button half-width">
+                <button id="scan-btn" :disabled="isFailButtonDisabled" @click="sendFailToArtifact" class="rune-button full-width">
                     <ion-icon :icon="closeCircleOutline"></ion-icon>Destino Incierto
                 </button>
       </ion-content>
@@ -102,7 +110,8 @@ import {
   IonToolbar,
   IonPicker, 
   IonPickerColumn, 
-  IonPickerColumnOption
+  IonPickerColumnOption,
+  modalController
 } from '@ionic/vue';
 import { ref, onMounted } from 'vue';
 import { OverlayEventDetail } from '@ionic/core/components';
@@ -143,10 +152,15 @@ const isDisconnectButtonDisabled = ref(false);
     modal.value.$el.dismiss(name, 'confirm');
   };
 
-  const onWillDismiss = (event: CustomEvent<OverlayEventDetail>) => {
+  const eyeModalWillDismiss = (event: CustomEvent<OverlayEventDetail>) => {
     if (event.detail.role === 'confirm') {
       console.log(`Hello, ${event.detail.data}!`);
     }
+  };
+
+  const eyeModalWillPresent = () => {
+    console.log("Starting destination selection...");
+    sendScanToArtifact();
   };
 
 // Access the parameter in your script
@@ -174,11 +188,13 @@ const sendDestinationToArtifact = () => {
     
         const btCommand = `CMD_MOVE_TO_0${selectedPlace.value}_${selectedDirection.value}`;
       sendCommand(btCommand);
+
   } catch (error: any) {
         console.error('Failed to send destination:', error);
         statusText.value = 'Error al enviar destino';
     } finally {
         isSendButtonDisabled.value = false;
+        modalController.dismiss();
     }
 };
 
@@ -228,6 +244,7 @@ const sendFailToArtifact = () => {
         statusText.value = 'Error al detener artefacto';
     } finally {
         isStopButtonDisabled.value = false;
+        modalController.dismiss();
     }
 };
 

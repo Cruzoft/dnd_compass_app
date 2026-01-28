@@ -2,7 +2,7 @@
   <ion-page>
     <ion-header class="arcane-header">
       <ion-toolbar class="arcane-toolbar">
-        <ion-title class="artifact-title">La App de Aldric</ion-title>
+        <ion-title class="arcane-title">La App de Aldric</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content :fullscreen="true" class="arcane-container">
@@ -33,11 +33,6 @@
             </button>
           </div>
         </div>
-          <!--<ion-button @click="$router.push('/new')" class="rune-button full-width outline">
-            Navigate to Compass
-          </ion-button>-->
-
-
       </div>
     </ion-content>
 
